@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CUPPING — Game</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Righteous&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="game-header">
+        <div class="title">
+          <h1 aria-hidden="true">CUPPING</h1>
+          <div class="meta">
+            <span id="roundLabel">Round 1</span>
+            <span class="dot">•</span>
+            <span id="balanceLabel">$0</span>
+          </div>
+        </div>
+        <nav class="top-actions" aria-label="Game actions">
+          <button id="spinBtn" class="btn action" aria-pressed="false">
+            SPIN
+          </button>
+          <button id="nextRoundBtn" class="btn action ghost" hidden>
+            Next Round
+          </button>
+        </nav>
+      </header>
+
+      <main class="game-main" id="gameMain">
+        <section class="arena" aria-live="polite">
+          <div class="cups-row" id="cupsRow">
+            <!-- Cup DOM entries inserted by JS (keeps html concise) -->
+          </div>
+
+          <div class="spin-timer" id="spinTimer" aria-hidden="true">
+            <div class="timer-bar">
+              <div id="timerFill" style="width: 0%"></div>
+            </div>
+            <div class="timer-text" id="timerText">0s</div>
+          </div>
+        </section>
+
+        <section class="bet-area" id="betArea" aria-hidden="true">
+          <div class="bet-instructions">Place your bets</div>
+          <div class="bets-row" id="betsRow">
+            <!-- bet controls from JS -->
+          </div>
+          <div class="predict-row">
+            <button id="predictBtn" class="btn big" disabled>Predict</button>
+          </div>
+        </section>
+
+        <div id="notificationRoot" aria-live="assertive"></div>
+      </main>
+
+      <footer class="game-footer">
+        <div class="footer-left">Made with ☕ — Cupping</div>
+        <div class="footer-right socials">
+          <a href="#" aria-label="Instagram"
+            ><img src="../insta.svg" alt=""
+          /></a>
+          <a href="#" aria-label="WhatsApp"
+            ><img src="../whatsapp.svg" alt=""
+          /></a>
+          <a href="#" aria-label="Facebook"><img src="../fb.svg" alt="" /></a>
+          <a href="#" aria-label="GitHub"><img src="../github.svg" alt="" /></a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Custom modal / toast templates -->
+    <div id="modalRoot"></div>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

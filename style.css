@@ -1,0 +1,128 @@
+:root {
+  --bg: #0f1724;
+  --accent: #ff6b6b;
+  --accent2: #ffd166;
+  --glass: rgba(255, 255, 255, 0.06);
+  --muted: #94a3b8;
+  --card: #0b1220;
+  --btn: #00d1ff;
+  --radius: 14px;
+  --shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+  --safe-padding: 16px;
+  --mobile-max: 480px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #071027 0%, #071826 60%);
+  color: #e6eef8;
+  font-family: Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Landing page styles - mobile-first */
+.lp {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.lp-title {
+  font-family: Righteous, cursive;
+  font-size: 48px;
+  letter-spacing: 2px;
+  margin: 6px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cup-anim {
+  display: inline-block;
+  color: var(--accent2);
+  background: linear-gradient(90deg, #ffd166, #ff6b6b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform-origin: center;
+  animation: floaty 3s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.lp-sub {
+  color: var(--muted);
+  margin: 6px 0 18px;
+  font-size: 14px;
+}
+.btn-play {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--btn), #7f5cff);
+  color: #031028;
+  padding: 14px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(127, 92, 255, 0.15);
+  font-size: 16px;
+  transition: transform 0.18s ease;
+  touch-action: manipulation;
+}
+.btn-play:active {
+  transform: scale(0.98);
+}
+
+.lp-footer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.socials img {
+  width: 20px;
+  opacity: 0.9;
+}
+
+/* responsive */
+@media (min-width: 800px) {
+  body {
+    background: linear-gradient(180deg, #071027, #051024);
+  }
+  .lp {
+    max-width: 720px;
+    padding: 36px;
+  }
+  .lp-title {
+    font-size: 72px;
+  }
+}

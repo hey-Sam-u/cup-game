@@ -1,0 +1,250 @@
+/* Game page styles - mobile-first */
+:root {
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --cup-w: 96px;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: linear-gradient(180deg, #071027 0%, #071826 60%);
+  color: #eaf2ff;
+  -webkit-font-smoothing: antialiased;
+  padding: 14px;
+}
+
+/* App container fits mobile screens */
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.6);
+}
+
+/* header */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.title h1 {
+  font-family: Righteous, cursive;
+  margin: 0;
+  font-size: 30px;
+}
+.meta {
+  font-size: 13px;
+  color: #9fb3cc;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  background: linear-gradient(90deg, #00d1ff, #7f5cff);
+  border: none;
+  color: #031028;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+.btn.big {
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+.action {
+  min-width: 86px;
+}
+
+/* arena */
+.arena {
+  background: var(--card-bg);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.cups-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 12px 6px;
+  touch-action: manipulation;
+}
+.cup {
+  width: var(--cup-w);
+  height: 120px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: center bottom;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.cup img.cup-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.ball {
+  position: absolute;
+  bottom: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-image: url("../ball.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: translateY(0);
+  transition: transform 0.25s ease;
+  will-change: transform, left;
+  z-index: 30;
+}
+
+/* bet area */
+.bet-area {
+  padding: 10px 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+  border-radius: 10px;
+}
+.bet-instructions {
+  font-size: 13px;
+  color: #b8d0e8;
+  margin-bottom: 8px;
+}
+.bets-row {
+  display: flex;
+  gap: 8px;
+  justify-content: space-around;
+}
+.bet-card {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px;
+  border-radius: 10px;
+  min-width: 96px;
+  text-align: center;
+}
+.bet-amt {
+  font-weight: 700;
+  margin: 8px 0;
+}
+.bet-btn {
+  background: linear-gradient(90deg, #ffd166, #ff6b6b);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.predict-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* spin timer */
+.spin-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.timer-bar {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  height: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#timerFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffd166, #ff6b6b);
+  width: 0%;
+}
+.timer-text {
+  min-width: 38px;
+  text-align: right;
+  color: #b9d2ee;
+  font-size: 13px;
+}
+
+/* notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  background: #071b2a;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+  font-weight: 600;
+  color: #cfeeff;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 120;
+}
+.modal {
+  background: #081227;
+  padding: 18px;
+  border-radius: 12px;
+  max-width: 420px;
+  width: 100%;
+  color: #e8f5ff;
+  box-shadow: var(--shadow);
+}
+.modal .row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+/* footer */
+.game-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #9fb3cc;
+}
+.socials img {
+  width: 20px;
+}
+@media (min-width: 720px) {
+  .app {
+    padding: 24px;
+  }
+  :root {
+    --cup-w: 120px;
+  }
+}
